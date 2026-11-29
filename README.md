@@ -2,8 +2,9 @@
 
 For TradeSkillMaster: categories beside the Browse tab, like the standard auction house.
 
-For WoW Forever. Does one job: easier TSM browsing. Recipe tooltips work as soon as it's
-installed; the category panel needs a small TSM patch (see "TSM patch" below).
+For WoW Forever. Does one job: point-and-click searches in TSM's Browse tab. Recipe
+tooltips work as soon as it's installed; the category panel needs a small TSM patch (see
+"TSM patch" below).
 
 ![Cloth hats up to your level in TSM's Browse tab: before, the filter typed by hand in TSM's
 syntax; with MeioTSMBrowse, the same results from clicking Up to me and Armor > Cloth > Head
