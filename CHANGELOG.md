@@ -1,5 +1,10 @@
 # MeioTSMBrowse
 
+## 1.0.2
+
+- Works with TSM 4.15.10: the category tree's TSM patch is updated (TSM moved the code it
+  hooks into). Run the installer from this addon's GitHub page again after updating
+
 ## 1.0.1
 
 - When TSM isn't patched, the message now says where to get the installer (this addon's

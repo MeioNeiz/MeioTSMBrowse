@@ -27,7 +27,7 @@ Why: TSM's Browse tab has no public way to start a search, read its item class l
 
 === FILE TradeSkillMaster\App\AuctionUI\Shopping.lua
 --- OLD
-function private.IsPlayer(character, includeAlts)
+function private.GetGroupSearchContext(state)
 --- NEW
 -- LOCAL FIX: hook points for the TSMBrowse overlay (LocalMods)
 local LocalItemClass = App:From("LibTSMWoW"):Include("Util.ItemClass")
@@ -63,7 +63,7 @@ function private.LocalNotify(frame)
 	end
 end
 
-function private.IsPlayer(character, includeAlts)
+function private.GetGroupSearchContext(state)
 === END
 
 === FILE TradeSkillMaster\LibTSMApp\Source\Shopping\Internal\FilterSearch.lua
