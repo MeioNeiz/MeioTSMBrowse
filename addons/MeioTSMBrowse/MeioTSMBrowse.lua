@@ -55,6 +55,7 @@ end
 
 local GetItemInfoInstant = C_Item and C_Item.GetItemInfoInstant or GetItemInfoInstant
 local GetItemClassInfo = C_Item and C_Item.GetItemClassInfo or GetItemClassInfo
+local GetItemSubClassInfo = C_Item and C_Item.GetItemSubClassInfo or GetItemSubClassInfo
 local IsAddOnLoaded = C_AddOns and C_AddOns.IsAddOnLoaded or IsAddOnLoaded
 local GetAddOnMetadata = C_AddOns and C_AddOns.GetAddOnMetadata or GetAddOnMetadata
 
@@ -252,11 +253,34 @@ local function Node(label, parts, depth)
         children = {} }
 end
 
--- TSM lists classes the game no longer uses ("Jewelry (OBSOLETE)")
-local function Current(names)
+-- TSM lists classes the game no longer uses ("Jewelry(OBSOLETE)"), and drops obsolete
+-- subclasses only by the English marker. By ID, since other locales translate the marker.
+local OBSOLETE_CLASSES = { 3, 8, 10, 14 }
+local OBSOLETE_SUBCLASSES = { [6] = { 0, 1, 4 }, [7] = { 0, 2, 3 }, [11] = { 0, 1 } }
+
+local function ObsoleteNames()
+    local classes, subs = {}, {}
+    for _, classID in ipairs(OBSOLETE_CLASSES) do
+        local name = GetItemClassInfo(classID)
+        if name then classes[name] = true end
+    end
+    for classID, subIDs in pairs(OBSOLETE_SUBCLASSES) do
+        local class = GetItemClassInfo(classID)
+        if class then
+            subs[class] = {}
+            for _, subID in ipairs(subIDs) do
+                local name = GetItemSubClassInfo(classID, subID)
+                if name then subs[class][name] = true end
+            end
+        end
+    end
+    return classes, subs
+end
+
+local function Current(names, obsolete)
     local result = {}
     for _, name in ipairs(names or {}) do
-        if not name:find("OBSOLETE", 1, true) then tinsert(result, name) end
+        if not (obsolete and obsolete[name]) then tinsert(result, name) end
     end
     return result
 end
@@ -267,9 +291,10 @@ local function BuildTree()
     local mine = { label = "My professions", key = MINE_KEY, depth = 0, children = {},
         group = true }
     tinsert(root, mine)
-    for _, class in ipairs(Current(api.GetClasses())) do
+    local obsoleteClasses, obsoleteSubs = ObsoleteNames()
+    for _, class in ipairs(Current(api.GetClasses(), obsoleteClasses)) do
         local classNode = Node(class, { class }, 0)
-        for _, sub in ipairs(Current(api.GetSubClasses(class))) do
+        for _, sub in ipairs(Current(api.GetSubClasses(class), obsoleteSubs[class])) do
             local subNode = Node(sub, { class, sub }, 1)
             for _, slot in ipairs(api.GetSlots(class, sub) or {}) do
                 tinsert(subNode.children, Node(slot, { class, sub, slot }, 2))

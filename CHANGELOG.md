@@ -1,5 +1,10 @@
 # MeioTSMBrowse
 
+## 1.0.3
+
+- Category tree: classes and subclasses the game no longer uses stay hidden on non-English
+  clients too (they were picked out by the English "OBSOLETE" in their names)
+
 ## 1.0.2
 
 - Works with TSM 4.15.10: the category tree's TSM patch is updated (TSM moved the code it
